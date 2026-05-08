@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tebak-Tebakan Valorant</title>
+
+<style>
+    body{
+        margin:0;
+        font-family:Arial, sans-serif;
+        background:linear-gradient(to right,#0f1923,#ff4655);
+        color:white;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+    }
+
+    .game-box{
+        width:500px;
+        background:rgba(0,0,0,0.7);
+        padding:30px;
+        border-radius:20px;
+        text-align:center;
+        box-shadow:0 0 25px rgba(0,0,0,0.5);
+    }
+
+    h1{
+        margin-top:0;
+        color:#ff4655;
+    }
+
+    #question{
+        font-size:24px;
+        margin:20px 0;
+    }
+
+    input{
+        width:80%;
+        padding:12px;
+        border:none;
+        border-radius:10px;
+        font-size:18px;
+        outline:none;
+    }
+
+    button{
+        margin-top:15px;
+        padding:12px 25px;
+        border:none;
+        border-radius:10px;
+        background:#ff4655;
+        color:white;
+        font-size:18px;
+        cursor:pointer;
+    }
+
+    button:hover{
+        background:#ff2233;
+    }
+
+    #result{
+        margin-top:20px;
+        font-size:22px;
+        font-weight:bold;
+    }
+
+    #score{
+        margin-top:10px;
+        font-size:20px;
+    }
+</style>
+</head>
+<body>
+
+<div class="game-box">
+
+    <h1>🎮 Tebak-Tebakan Valorant</h1>
+
+    <div id="question">
+        Agent yang punya burung flash siapa?
+    </div>
+
+    <input type="text" id="answer" placeholder="Masukkan jawaban...">
+
+    <br>
+
+    <button onclick="checkAnswer()">Jawab</button>
+
+    <div id="result"></div>
+
+    <div id="score">Skor: 0</div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+    question:"Agent yang punya burung flash siapa?",
+    answer:"skye"
+},
+
+{
+    question:"Agent robot yang bisa pasang turret siapa?",
+    answer:"mas ambatukam"
+},
+
+{
+    question:"player paling jago di valo?",
+    answer:"yuhzril ihza mahendra (ucel)"
+},
+
+{
+    question:"siapa nama bapak emak mu",
+    answer:"juli  dan  sugeng"
+},
+
+{
+    question:"aim kamu di valo apakah bagus fahri?",
+    answer:"jelek aim nya "
+},
+
+{
+    question:"player paling noob saat ini?",
+    answer:"fahri cungpruy"
+},
+
+{
+    question:"apakah anda jago?",
+    answer:"yg jago ucel"
+},
+
+{
+    question:"apakah yakin?",
+    answer:"lu noob"
+},
+
+{
+    question:"Senjata paling mahal di Valorant?",
+    answer:"operator"
+},
+
+{
+    question:"Agent listrik yang bisa slide cepat?",
+    answer:"neon"
+}
+
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+const questionText = document.getElementById("question");
+const resultText = document.getElementById("result");
+const scoreText = document.getElementById("score");
+
+function showQuestion(){
+
+    questionText.innerText =
+        questions[currentQuestion].question;
+
+}
+
+function checkAnswer(){
+
+    let userAnswer =
+        document.getElementById("answer")
+        .value
+        .toLowerCase()
+        .trim();
+
+    let correctAnswer =
+        questions[currentQuestion].answer;
+
+    if(userAnswer === correctAnswer){
+
+        resultText.innerHTML = "✅ Benar!";
+        resultText.style.color = "lime";
+
+        score++;
+
+    }else{
+
+        resultText.innerHTML =
+            "❌ Salah! Jawaban: " + correctAnswer;
+
+        resultText.style.color = "red";
+    }
+
+    scoreText.innerHTML = "Skor: " + score;
+
+    currentQuestion++;
+
+    document.getElementById("answer").value = "";
+
+    if(currentQuestion < questions.length){
+
+        setTimeout(()=>{
+            showQuestion();
+            resultText.innerHTML = "";
+        },1500);
+
+    }else{
+
+        setTimeout(()=>{
+
+            questionText.innerHTML =
+                "🎉 Game Selesai!";
+
+            resultText.innerHTML =
+                "Skor Akhir Kamu: " +
+                score + " / " + questions.length;
+
+        },1500);
+    }
+}
+
+showQuestion();
+
+</script>
+
+</body>
+</html>
